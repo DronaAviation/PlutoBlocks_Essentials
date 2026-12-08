@@ -1,3 +1,5 @@
 .vscode
 *.a
 *.zip
+plutoide.ini
+.DS_Store
