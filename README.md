@@ -25,7 +25,30 @@ The compiled libraries (`lib<TARGET>_<FW>.a`, 85–160 MB each) are too big for 
 
 The app takes the build tools from the newest release that has them, by these exact file names. Don't rename or delete them: every installed copy of PlutoBlocks relies on them.
 
-To publish a new library version, see [RELEASING.md](RELEASING.md).
+To publish a new library version, see [RELEASING.md](RELEASING.md). In short:
+
+### Release checklist
+
+Do the steps in this order. Students get nothing until step 6.
+
+1. **Sync the headers from the firmware.** Copy the public API headers from the firmware repo into the family's `API/` folder:
+
+   | Family | Firmware repo | Headers from |
+   | --- | --- | --- |
+   | `magisv2-lib` | MagisV2 | `src/main/API/*.h` |
+   | `magis-lib` | Magis | `src/main/API/*.h` |
+
+   - Keep the lib's flat layout. Rewrite firmware-only includes: `"API/<name>.h"` becomes `"<name>.h"`, and `"common/axis.h"` becomes `"Comman.h"`. Keep `Comman.h` in step with the firmware's `axis_e` and `angle_e`.
+   - Add any new header to `PlutoPilot.h`. Delete headers the firmware removed.
+   - Save files with CRLF line endings. `.gitattributes` keeps every byte, so LF files show up as whole-file changes.
+   - Check that `PlutoPilot.cpp` still compiles: `arm-none-eabi-g++ -std=gnu++17 -fsyntax-only -I <family> -I <family>/API <family>/PlutoPilot.cpp`.
+2. **Set the family's `version`** to the firmware's `FW_Version` and `API_Version`, taken from the firmware `Makefile`.
+3. **Set `Repo_Version`** in the top-level `version` file to the new library release number, for example `3.1.0`. This is the library version, not the firmware version.
+4. **Commit and push to `main`.** The **Check** action must pass.
+5. **Build and publish.** Build all four `lib<TARGET>_<FW_Version>.a` files from the matching firmware. To list the exact names, run `bash .github/scripts/library.sh expect <Repo_Version>`. Publish a release tagged `v<Repo_Version>` with the four files attached. The **Release library** action builds `Pluto_Libs_v<Repo_Version>.zip`. Download it and check it.
+6. **Roll out.** Set `plutoblocks.json` on `main` to the new `Repo_Version` for each family that changed. Apps install it on their next launch. Do this last: until then, the release reaches nobody.
+
+To roll back, set `plutoblocks.json` to the previous version again.
 
 ## How the app picks a version
 
