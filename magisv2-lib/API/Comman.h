@@ -12,7 +12,8 @@ extern "C" {
 typedef enum {
     X = 0,
     Y,
-    Z
+    Z,
+    Net_Acc
 } axis_e;
 
 

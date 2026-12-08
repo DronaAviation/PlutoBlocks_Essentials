@@ -35,6 +35,9 @@
 #include "Debugging.h"
 #include "Serial-IO.h"
 #include "XRanging.h"
+#include "X1Ranging.h"
+#include "RGB-LED.h"
+#include "Oled.h"
 
 void plutoRxConfig ( void );
 
