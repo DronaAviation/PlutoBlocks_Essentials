@@ -6,7 +6,7 @@ The Pluto C++ library and the ARM build tools that the PlutoBlocks app downloads
 
 | Path | What it is |
 | --- | --- |
-| `magis-lib/` | Library for **PrimusX** and **PrimusV4**: `API/`, `PlutoPilot.h`, `version` |
+| `magis-lib/` | Library for **PrimusX** and **PrimusV4** (both use `libPRIMUSX`): `API/`, `PlutoPilot.h`, `version` |
 | `magisv2-lib/` | Library for **PrimusX2** and **PrimusV5**: `API/`, `PlutoPilot.h`, `lib/Version/`, `version` |
 | `ld/` | Linker scripts |
 | `Makefile` | The reference build; the app runs the same steps without `make` |
@@ -45,7 +45,7 @@ Do the steps in this order. Students get nothing until step 6.
 2. **Set the family's `version`** to the firmware's `FW_Version` and `API_Version`, taken from the firmware `Makefile`.
 3. **Set `Repo_Version`** in the top-level `version` file to the new library release number, for example `3.1.0`. This is the library version, not the firmware version.
 4. **Commit and push to `main`.** The **Check** action must pass.
-5. **Build and publish.** Build all four `lib<TARGET>_<FW_Version>.a` files from the matching firmware. To list the exact names, run `bash .github/scripts/library.sh expect <Repo_Version>`. Publish a release tagged `v<Repo_Version>` with the four files attached. The **Release library** action builds `Pluto_Libs_v<Repo_Version>.zip`. Download it and check it.
+5. **Build and publish.** Build each board's `lib<TARGET>_<FW_Version>.a` from the matching firmware. To list the exact names, run `bash .github/scripts/library.sh expect <Repo_Version>`. Publish a release tagged `v<Repo_Version>` with those files attached. The **Release library** action builds `Pluto_Libs_v<Repo_Version>.zip`. Download it and check it.
 6. **Roll out.** Set `plutoblocks.json` on `main` to the new `Repo_Version` for each family that changed. Apps install it on their next launch. Do this last: until then, the release reaches nobody.
 
 To roll back, set `plutoblocks.json` to the previous version again.
